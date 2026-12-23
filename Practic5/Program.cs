@@ -53,14 +53,13 @@ static void Task2()
 static void Task3()
 {
     int[,] arr = new int[10, 10];
-    for (int i = 0; i < 10; i++)
-    {
-        for (int j = 0; j < 10; j++)
-        {
-            arr[i, j] = i * 10 + j + 1;
-        }
-    }
+    int sum = 0;
+    int a = 1;
+    int maxSum = 0;
 
+    for (int i = 0; i < 10; i++)
+        for (int j = 0; j < 10; j++)
+            arr[i, j] = i * 10 + j + 1;
     for (int i = 0; i < 10; i++)
     {
         for (int j = 0; j < 10; j++)
@@ -69,4 +68,31 @@ static void Task3()
         }
         Console.WriteLine();
     }
+    for (int i = 0; i < 10; i++)
+    {
+        for (int j = 0; j < 10; j++)
+            sum += arr[i, j];
+
+        Console.WriteLine($"Сумма {a} строки: {sum}");
+        if (sum > maxSum) maxSum = sum;
+        a++;
+        sum = 0;
+    }
+
+    a = 1;
+    long maxProd = 0;
+
+    for (int j = 0; j < 10; j++)
+    {
+        long umnoj = 1;
+        for (int i = 0; i < 10; i++)
+            umnoj *= arr[i, j];
+
+        Console.WriteLine($"Произведение {a} столбца: {umnoj}");
+        if (umnoj > maxProd) maxProd = umnoj;
+        a++;
+    }
+
+    Console.WriteLine($"Максимальная сумма: {maxSum}");
+    Console.WriteLine($"Максимальное произведение: {maxProd}");
 }
